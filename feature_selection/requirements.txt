@@ -1,0 +1,12 @@
+# Analysis libraries pinned to Colab's runtime (googlecolab/backend-info pip-freeze.txt, checked 2026-11-30;
+# Colab ran Python 3.13). Re-check sklearn.__version__ in Colab each term and re-pin if it moved.
+scikit-learn==1.6.1
+pandas==2.2.3
+numpy==2.4.6
+matplotlib==3.10.0
+scipy==1.16.3
+# Local test tooling only (not used in Colab)
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel
+nbstripout
