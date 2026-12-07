@@ -41,7 +41,7 @@ A hands-on Colab workbook for Dr. Scott Cook's master's course *Data Science 2*:
 - Loading: `fetch_openml(data_id=43926)`, with a fallback that downloads the ARFF from `www.openml.org` and parses it with `scipy.io.arff`. On Scott's computer `api.openml.org` fails with a certificate hostname mismatch, so local runs always use the fallback. The `fetch_openml` path (the one Colab uses) was verified on 2026-12-07 in a Linux sandbox with the Colab pins in `requirements.txt`: it loads directly, no fallback, and the whole notebook ran clean in about 120 s.
 - Prototype scripts and the earlier dataset search (Employee Salaries, house sales, etc.) were scratch-only. Findings worth keeping: a *clearly important* high-cardinality nominal always has small κ, so with Ridge one-hot wins and grouping or target encoding lose (cars `Model` κ 0.27, salaries job title κ 0.10, Ames `Neighborhood` κ ≈ 2). High-cardinality nominals hurt mainly with tree models (salaries, 385 titles: HGB one-hot 0.160 log RMSE in 36 s vs target encoding 0.117 in 2 s; Ridge one-hot 0.132), with ID-like columns, and with interactions. Employee Salaries is the dataset for the separate nominal-variables lecture, **Leveling Up**, now being developed in the sibling folder `../nominal_features/` (its own Claude Code project and `CLAUDE.md`).
 
-## Structure (63 cells)
+## Structure (65 cells)
 
 0. Setup → load (with fallback) and drop the 5 big houses → Meet the data (variable-group table, 4-panel EDA incl. Garage_Cars vs Garage_Area) → Evaluation toolkit (`cross_val_predict`, R², RMSE, MAPE, mean bias)
 1. Act 1: trial-and-error forward selection on 6 numeric columns, plus its cost (`Garage_Cars` arrives last and adds nothing)
