@@ -11,7 +11,7 @@ Hands-on Colab workbooks for Dr. Scott Cook's master's course *Data Science 2*. 
 
 ## Workflow
 
-1. **Edit** a notebook here (locally in VS Code, or with Claude). Notebooks are committed without outputs.
+1. **Edit** a notebook here (locally in VS Code, or with Claude). Notebooks are committed with executed outputs (see the root CLAUDE.md).
 2. **Test**: every push runs each notebook top to bottom on Colab's pinned library versions (GitHub Actions, *run notebooks*). Locally: `pip install -r <lecture>/requirements.txt`, then `python run_notebook.py` inside the lecture folder.
 3. **Open in Colab** with the links above (sign in to Colab with the Tarleton account; the first time, Colab asks to authorize GitHub for private repos). Run all once, then *File → Save a copy in Drive*.
 4. **Share with students** from that Drive copy, after deleting the 🔒 Instructor solutions section.
