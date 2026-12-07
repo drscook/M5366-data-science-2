@@ -1,0 +1,165 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>DR &amp; Clustering Field Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column, full-bleed figures, compact tables (matches the DR series) */
+:root{
+  --bg:#f7f8fa; --fg:#1d2330; --muted:#5a6375; --line:#d6dbe4; --accent:#2f5d8a; --panel:#ffffff;
+  --good:#2e7d4f; --bad:#b0412e; --sup:#8a5a14; --supbg:#fbf3e4;
+  --display:"Fraunces",Georgia,serif; --body:"Source Serif 4",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181f;--fg:#e4e8ef;--muted:#9aa4b5;--line:#2c3441;--accent:#8bb6e0;--panel:#1b212b;--good:#6fcf97;--bad:#ef8a73;--sup:#e8b866;--supbg:#2a2318;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181f;--fg:#e4e8ef;--muted:#9aa4b5;--line:#2c3441;--accent:#8bb6e0;--panel:#1b212b;--good:#6fcf97;--bad:#ef8a73;--sup:#e8b866;--supbg:#2a2318;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+main{max-width:68ch;margin:0 auto;display:flex;flex-direction:column;gap:1.4rem}
+h1,h2{font-family:var(--display);font-weight:600;text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2.1rem}
+h2{font-size:1.35rem;margin-top:1.2rem;color:var(--accent)}
+h3{font-family:var(--display);font-weight:600;font-size:1.1rem;margin:.6rem 0 0}
+p,ol,ul{margin:0}
+li+li{margin-top:.35rem}
+.byline{color:var(--muted);font-size:.9rem}
+code,.mono{font-family:var(--mono);font-size:.85em}
+.eq{font-family:var(--mono);font-size:.95rem;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.7rem 1rem;overflow-x:auto}
+figure{margin:0 calc(50% - min(48vw, 560px));display:flex;flex-direction:column;gap:.5rem}
+figure img{background:#fff;border-radius:6px;border:1px solid var(--line);width:100%}
+figcaption{color:var(--muted);font-size:.9rem;max-width:68ch;margin:0 auto}
+figure.narrow{margin:0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.win{color:var(--good);font-weight:600}.lose{color:var(--bad);font-weight:600}
+a{color:var(--accent)}
+.part{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:2px solid var(--line);padding-top:.8rem;margin-top:1.6rem}
+.sup{background:var(--supbg);border-top:3px solid var(--sup);border-radius:6px;padding:1.2rem 1.2rem 1.4rem;display:flex;flex-direction:column;gap:1.4rem;margin-inline:-1.2rem}
+.sup h2,.sup h3{color:var(--sup)}
+.sup .part{color:var(--sup);border-top:none;padding-top:0;margin-top:0}
+.tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--sup);color:var(--sup);border-radius:999px;padding:.1rem .5rem;vertical-align:middle;margin-left:.4rem;white-space:nowrap}
+.note{border-left:3px solid var(--accent);padding:.2rem 0 .2rem 1rem;color:var(--fg)}
+@media (max-width:760px){.sup{margin-inline:0;padding-inline:.9rem}}
+</style>
+<style>
+main{max-width:min(96ch, 100%)}
+.ref{font-size:.82rem;line-height:1.4}
+.ref td{min-width:7ch}
+.ref td.n{min-width:2ch;font-family:var(--mono);color:var(--muted)}
+.ref th{font-size:.68rem}
+.ref code.sk{font-size:.72rem;color:var(--muted);font-weight:400;word-break:break-all}
+.mapwrap{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:.6rem}
+.map{display:block;font-family:var(--body)}
+.map .hd{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;fill:var(--muted)}
+.map .box{fill:var(--panel);stroke:var(--line);stroke-width:1.2}
+.map .box.sup{fill:var(--supbg);stroke:var(--sup)}
+.map .box.bad{fill:var(--panel);stroke:var(--bad);stroke-dasharray:4 3}
+.map .lbl{font-size:13px;fill:var(--fg);font-weight:600}
+.map .fam{font-family:var(--mono);font-size:9.5px;fill:var(--muted)}
+.map .edge{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:.75}
+.map .edge.bad{stroke:var(--bad);stroke-dasharray:5 4}
+.map .badge{fill:var(--bg);stroke:var(--accent);stroke-width:1.2}
+.map .num{font-family:var(--mono);font-size:10.5px;fill:var(--fg);text-anchor:middle}
+</style>
+<main>
+<header>
+<h1>DR &amp; Clustering Field Guide</h1>
+<p class="byline">Data Science 2 · Reference sheet for both units · Written by Claude Opus 5.5 &amp; edited by Dr. Scott Cook on October 26, 2026</p>
+</header>
+
+<p>A compact reference for the dimensionality-reduction and clustering units. The map shows which methods are relatives; the tables give each method's job, its blind spots and where to find it. "New rows?" asks whether a fitted method can handle data it has never seen.</p>
+
+<h2>How the two units connect</h2>
+<div class="tbl mapwrap"><svg viewBox="0 0 780 480" width="780" role="img" aria-labelledby="maptitle" class="map">
+<title id="maptitle">Map connecting dimensionality-reduction methods (left) to related clustering methods (right); numbers match the table below.</title>
+<text x="20" y="16" class="hd">Dimensionality reduction</text>
+<text x="560" y="16" class="hd">Clustering</text>
+<path d="M220,40 C390.0,40 390.0,80 560,80" class="edge"/>
+<circle cx="390.0" cy="60.0" r="10" class="badge"/><text x="390.0" y="64.0" class="num">1</text>
+<path d="M220,80 C390.0,80 390.0,160 560,160" class="edge"/>
+<circle cx="350.6" cy="102.5" r="10" class="badge"/><text x="350.6" y="106.5" class="num">2</text>
+<path d="M220,120 C390.0,120 390.0,80 560,80" class="edge"/>
+<circle cx="429.4" cy="91.3" r="10" class="badge"/><text x="429.4" y="95.3" class="num">3</text>
+<path d="M220,160 C390.0,160 390.0,160 560,160" class="edge"/>
+<circle cx="390.0" cy="160.0" r="10" class="badge"/><text x="390.0" y="164.0" class="num">4</text>
+<path d="M220,200 C390.0,200 390.0,80 560,80" class="edge"/>
+<circle cx="350.6" cy="166.2" r="10" class="badge"/><text x="350.6" y="170.2" class="num">5</text>
+<path d="M220,250 C390.0,250 390.0,270 560,270" class="edge"/>
+<circle cx="390.0" cy="260.0" r="10" class="badge"/><text x="390.0" y="264.0" class="num">6</text>
+<path d="M220,290 C390.0,290 390.0,270 560,270" class="edge"/>
+<circle cx="350.6" cy="284.4" r="10" class="badge"/><text x="350.6" y="288.4" class="num">7</text>
+<path d="M220,330 C390.0,330 390.0,330 560,330" class="edge"/>
+<circle cx="390.0" cy="330.0" r="10" class="badge"/><text x="390.0" y="334.0" class="num">8</text>
+<path d="M220,370 C390.0,370 390.0,370 560,370" class="edge"/>
+<circle cx="390.0" cy="370.0" r="10" class="badge"/><text x="390.0" y="374.0" class="num">9</text>
+<path d="M220,410 C390.0,410 390.0,410 560,410" class="edge"/>
+<circle cx="390.0" cy="410.0" r="10" class="badge"/><text x="390.0" y="414.0" class="num">10</text>
+<path d="M220,450 C390.0,450 390.0,450 560,450" class="edge bad"/>
+<circle cx="390.0" cy="450.0" r="10" class="badge"/><text x="390.0" y="454.0" class="num">11</text>
+<rect x="20" y="26" width="200" height="28" rx="5" class="box"/><text x="30" y="45" class="lbl">PCA</text><text x="212" y="44" class="fam" text-anchor="end">linear</text>
+<rect x="20" y="66" width="200" height="28" rx="5" class="box"/><text x="30" y="85" class="lbl">Factor analysis</text><text x="212" y="84" class="fam" text-anchor="end">linear</text>
+<rect x="20" y="106" width="200" height="28" rx="5" class="box"/><text x="30" y="125" class="lbl">NMF</text><text x="212" y="124" class="fam" text-anchor="end">linear</text>
+<rect x="20" y="146" width="200" height="28" rx="5" class="box sup"/><text x="30" y="165" class="lbl">LDA</text><text x="212" y="164" class="fam" text-anchor="end">uses labels</text>
+<rect x="20" y="186" width="200" height="28" rx="5" class="box"/><text x="30" y="205" class="lbl">Autoencoder</text><text x="212" y="204" class="fam" text-anchor="end">neural</text>
+<rect x="20" y="236" width="200" height="28" rx="5" class="box"/><text x="30" y="255" class="lbl">Kernel PCA</text><text x="212" y="254" class="fam" text-anchor="end">nonlinear</text>
+<rect x="20" y="276" width="200" height="28" rx="5" class="box"/><text x="30" y="295" class="lbl">Spectral embedding</text><text x="212" y="294" class="fam" text-anchor="end">nonlinear</text>
+<rect x="20" y="316" width="200" height="28" rx="5" class="box"/><text x="30" y="335" class="lbl">MDS / NMDS</text><text x="212" y="334" class="fam" text-anchor="end">nonlinear</text>
+<rect x="20" y="356" width="200" height="28" rx="5" class="box"/><text x="30" y="375" class="lbl">Isomap</text><text x="212" y="374" class="fam" text-anchor="end">nonlinear</text>
+<rect x="20" y="396" width="200" height="28" rx="5" class="box"/><text x="30" y="415" class="lbl">UMAP</text><text x="212" y="414" class="fam" text-anchor="end">nonlinear</text>
+<rect x="20" y="436" width="200" height="28" rx="5" class="box"/><text x="30" y="455" class="lbl">t-SNE</text><text x="212" y="454" class="fam" text-anchor="end">nonlinear</text>
+<rect x="560" y="66" width="200" height="28" rx="5" class="box"/><text x="570" y="85" class="lbl">k-means</text>
+<rect x="560" y="146" width="200" height="28" rx="5" class="box"/><text x="570" y="165" class="lbl">GMM</text>
+<rect x="560" y="256" width="200" height="28" rx="5" class="box"/><text x="570" y="275" class="lbl">Spectral clustering</text>
+<rect x="560" y="316" width="200" height="28" rx="5" class="box"/><text x="570" y="335" class="lbl">Hierarchical</text>
+<rect x="560" y="356" width="200" height="28" rx="5" class="box"/><text x="570" y="375" class="lbl">DBSCAN</text>
+<rect x="560" y="396" width="200" height="28" rx="5" class="box"/><text x="570" y="415" class="lbl">HDBSCAN</text>
+<rect x="560" y="436" width="200" height="28" rx="5" class="box bad"/><text x="570" y="455" class="lbl">Don&#x27;t cluster on it</text>
+</svg></div>
+<div class="tbl"><table class="ref">
+<thead><tr><th>#</th><th>Pair</th><th>The connection</th></tr></thead>
+<tbody><tr><td class='n'>1</td><td><strong>PCA ↔ k-means</strong></td><td>Both summarize data with a few representatives: PCA with directions, k-means with points. A relaxed k-means problem is solved by the top principal components, so PCA before k-means rarely hurts and often helps. <a href="https://doi.org/10.1145/1015330.1015408" target="_blank" rel="noopener">Ding &amp; He, 2004</a></td></tr><tr><td class='n'>2</td><td><strong>Factor analysis ↔ GMM</strong></td><td>Both explain data with a hidden cause plus bell-curve noise and are fit with EM. FA's hidden cause is a few continuous factors; GMM's is which cloud a point came from. <a href="https://doi.org/10.1111/j.2517-6161.1977.tb01600.x" target="_blank" rel="noopener">Dempster et al., 1977</a></td></tr><tr><td class='n'>3</td><td><strong>NMF ↔ k-means</strong></td><td>NMF's part weights act like soft cluster memberships; topic models put each document partly in several topics. With an orthogonality constraint, NMF becomes equivalent to k-means. <a href="https://escholarship.org/uc/item/6km2b4fz" target="_blank" rel="noopener">Ding, He &amp; Simon, 2005</a></td></tr><tr><td class='n'>4</td><td><strong>LDA ↔ GMM</strong></td><td>LDA models each class as a bell-shaped cloud with a shared shape. That is a GMM with tied covariance whose labels are given, so it is supervised.</td></tr><tr><td class='n'>5</td><td><strong>Autoencoder ↔ k-means</strong></td><td>Cluster in the autoencoder's compressed space instead of raw pixels or text. Deep clustering methods train the code and the clusters together. <a href="https://arxiv.org/abs/1511.06335" target="_blank" rel="noopener">Xie, Girshick &amp; Farhadi, 2016</a></td></tr><tr><td class='n'>6</td><td><strong>Kernel PCA ↔ spectral clustering</strong></td><td>Both work from a similarity table instead of coordinates. k-means with the kernel trick and spectral clustering solve closely related problems. <a href="https://doi.org/10.1145/1014052.1014118" target="_blank" rel="noopener">Dhillon, Guan &amp; Kulis, 2004</a></td></tr><tr><td class='n'>7</td><td><strong>Spectral embedding ↔ spectral clustering</strong></td><td>Spectral clustering is spectral embedding (Laplacian eigenmaps) followed by k-means in the new coordinates. <a href="https://arxiv.org/abs/0711.0189" target="_blank" rel="noopener">von Luxburg, 2007</a></td></tr><tr><td class='n'>8</td><td><strong>MDS ↔ hierarchical</strong></td><td>Both need only a table of pairwise distances, so both accept any distance. Bray–Curtis + non-metric MDS + average linkage is a standard ecology workflow. <a href="https://cran.r-project.org/package=vegan" target="_blank" rel="noopener">vegan</a></td></tr><tr><td class='n'>9</td><td><strong>Isomap ↔ DBSCAN</strong></td><td>Both trust only short distances and chain along a neighbor graph, which lets them follow curved shapes.</td></tr><tr><td class='n'>10</td><td><strong>UMAP ↔ HDBSCAN</strong></td><td>Same lead author, same building block: a nearest-neighbor graph that adapts to local density. UMAP (5–10 dimensions, min_dist 0) then HDBSCAN is the standard pipeline for high-dimensional data. <a href="https://umap-learn.readthedocs.io/en/latest/clustering.html" target="_blank" rel="noopener">UMAP docs</a></td></tr><tr><td class='n'>11</td><td><strong>t-SNE ↔ (nothing)</strong></td><td>t-SNE distorts cluster sizes and the distances between clusters by design. Use it to look, never as input to clustering. <a href="https://distill.pub/2016/misread-tsne/" target="_blank" rel="noopener">Wattenberg et al., 2016</a></td></tr></tbody></table></div>
+
+<h2>Dimensionality reduction</h2>
+<p>Two jobs: <strong>looking</strong> (a 2-D picture for people) and <strong>features</strong> (fewer columns for a model or a clustering method).</p>
+<div class="tbl"><table class="ref">
+<thead><tr><th>Method</th><th>Keeps</th><th>New rows?</th><th>Job</th><th>Use when</th><th>Watch out</th></tr></thead>
+<tbody><tr><td><strong>PCA</strong><br><code class='sk'>decomposition.PCA</code></td><td>Directions of largest spread</td><td>Yes</td><td>Both</td><td>First try for numeric data; denoising before a model or clustering</td><td>Linear only; scale first; big variance ≠ important</td></tr><tr><td><strong>Truncated SVD (LSA)</strong><br><code class='sk'>decomposition.TruncatedSVD</code></td><td>Same as PCA, no centering</td><td>Yes</td><td>Features</td><td>Sparse data such as TF-IDF text</td><td>Components hard to read</td></tr><tr><td><strong>Factor analysis</strong><br><code class='sk'>decomposition.FactorAnalysis</code></td><td>Shared hidden factors, plus per-column noise</td><td>Yes</td><td>Both</td><td>Survey or test items driven by a few traits</td><td>Assumes bell-curve noise; rotation choice</td></tr><tr><td><strong>ICA</strong><br><code class='sk'>decomposition.FastICA</code></td><td>Independent hidden sources</td><td>Yes</td><td>Both</td><td>Unmixing signals (audio, EEG)</td><td>Run PCA first; order and sign arbitrary</td></tr><tr><td><strong>NMF</strong><br><code class='sk'>decomposition.NMF</code></td><td>Additive, non-negative parts</td><td>Yes</td><td>Both</td><td>Counts, images, topics; readable parts</td><td>Needs non-negative data; local optima</td></tr><tr><td><strong>Random projection</strong><br><code class='sk'>random_projection</code></td><td>Distances, roughly</td><td>Yes</td><td>Features</td><td>Very wide data where speed matters</td><td>Not interpretable; needs many components</td></tr><tr><td><strong>Autoencoder</strong><br><code class='sk'>Keras / PyTorch</code></td><td>Whatever reconstructs best</td><td>Yes</td><td>Both</td><td>Images, audio, large nonlinear data</td><td>Needs data and tuning; neural library</td></tr><tr><td><strong>Kernel PCA</strong><br><code class='sk'>decomposition.KernelPCA</code></td><td>Spread after lifting into a similarity space</td><td>Yes</td><td>Both</td><td>PCA-like behavior on curved data</td><td>Kernel and gamma choice; n² memory</td></tr><tr><td><strong>Metric MDS</strong><br><code class='sk'>manifold.MDS</code></td><td>Pairwise distances</td><td>No</td><td>Looking</td><td>You only have a distance table</td><td>Slow; no new rows</td></tr><tr><td><strong>Non-metric MDS</strong><br><code class='sk'>manifold.MDS(metric_mds=False)</code></td><td>Order of distances</td><td>No</td><td>Looking</td><td>Ecology (Bray–Curtis), ratings, rankings</td><td>Check stress; no new rows</td></tr><tr><td><strong>Isomap</strong><br><code class='sk'>manifold.Isomap</code></td><td>Distances along the surface</td><td>Approx.</td><td>Looking</td><td>One smooth curved sheet (Swiss roll)</td><td>Breaks on gaps and shortcuts</td></tr><tr><td><strong>Spectral embedding</strong><br><code class='sk'>manifold.SpectralEmbedding</code></td><td>Who connects to whom</td><td>No</td><td>Looking</td><td>Step 2 of spectral clustering; UMAP's start</td><td>Disconnected graphs; no new rows</td></tr><tr><td><strong>t-SNE</strong><br><code class='sk'>manifold.TSNE</code></td><td>Who is near whom</td><td>No</td><td>Looking only</td><td>2-D pictures of local groups</td><td>Sizes and gaps are meaningless; never cluster on it</td></tr><tr><td><strong>UMAP</strong><br><code class='sk'>umap-learn</code></td><td>Who connects to whom, some global layout</td><td>Yes</td><td>Both</td><td>Pictures, and input to HDBSCAN</td><td>Can split or merge groups; vary seed and n_neighbors</td></tr></tbody></table></div>
+<section class="sup">
+<p class="part">Uses the target <span class="tag">uses labels</span></p>
+<div class="tbl"><table class="ref">
+<thead><tr><th>Method</th><th>Keeps</th><th>New rows?</th><th>Job</th><th>Use when</th><th>Watch out</th></tr></thead>
+<tbody><tr><td><strong>Feature selection</strong><br><code class='sk'>feature_selection</code></td><td>A subset of original columns</td><td>Yes</td><td>Features</td><td>Interpretability; filter, wrapper or L1</td><td>Select inside the CV pipeline (leakage)</td></tr><tr><td><strong>LDA</strong><br><code class='sk'>discriminant_analysis.LDA</code></td><td>Directions that separate the classes</td><td>Yes</td><td>Both</td><td>Labeled classes; a supervised shadow</td><td>Pretty plots are circular: it saw the labels</td></tr><tr><td><strong>PLS</strong><br><code class='sk'>cross_decomposition.PLSRegression</code></td><td>Directions that predict the target</td><td>Yes</td><td>Features</td><td>Many correlated predictors, numeric target</td><td>Fit inside the CV pipeline</td></tr></tbody></table></div>
+</section>
+
+<h2>Clustering</h2>
+<div class="tbl"><table class="ref">
+<thead><tr><th>Method</th><th>Cluster shape</th><th>You choose</th><th>Noise label?</th><th>Soft?</th><th>New rows?</th><th>Rough size limit</th><th>Use when</th><th>Watch out</th></tr></thead>
+<tbody><tr><td><strong>k-means</strong><br><code class='sk'>cluster.KMeans</code></td><td>Round, similar spread</td><td>k</td><td>No</td><td>No</td><td>Yes</td><td>Millions</td><td>Quick segments that must cover every row</td><td>Scale; restarts; always returns k</td></tr><tr><td><strong>GMM</strong><br><code class='sk'>mixture.GaussianMixture</code></td><td>Ellipses</td><td>k (BIC helps)</td><td>No</td><td>Yes</td><td>Yes</td><td>Large</td><td>Stretched groups; uncertainty per point</td><td>Restarts; covariance type</td></tr><tr><td><strong>Spectral</strong><br><code class='sk'>cluster.SpectralClustering</code></td><td>Anything well connected</td><td>k, neighbors</td><td>No</td><td>No</td><td>No</td><td>≈10k rows</td><td>Curved groups, modest size</td><td>Neighbor setting; n² cost</td></tr><tr><td><strong>Hierarchical</strong><br><code class='sk'>cluster.AgglomerativeClustering</code></td><td>Depends on linkage</td><td>Cut height or k</td><td>No</td><td>No</td><td>No</td><td>≈10k rows</td><td>Any distance; read the tree</td><td>Linkage choice; merges permanent</td></tr><tr><td><strong>DBSCAN</strong><br><code class='sk'>cluster.DBSCAN</code></td><td>Any shape</td><td>eps, min_samples</td><td>Yes</td><td>No</td><td>No</td><td>Large (few dims)</td><td>One density level, noise to discard</td><td>One eps for all densities</td></tr><tr><td><strong>HDBSCAN</strong><br><code class='sk'>cluster.HDBSCAN</code></td><td>Any shape, mixed density</td><td>min_cluster_size</td><td>Yes</td><td>Membership strength</td><td>No (hdbscan pkg: approx.)</td><td>Large (few dims)</td><td>Unknown k, noise, mixed density</td><td>Reduce first in many dims; high noise % = weak structure</td></tr></tbody></table></div>
+
+<h2>Grading a clustering</h2>
+<div class="tbl"><table class="ref">
+<thead><tr><th>Score</th><th>Needs labels?</th><th>Range, better</th><th>Compares</th><th>Watch out</th></tr></thead>
+<tbody><tr><td><strong>Silhouette</strong></td><td>No</td><td>−1 to 1, higher</td><td>Own table vs nearest other table</td><td>Prefers round, compact clusters</td></tr><tr><td><strong>Davies–Bouldin</strong></td><td>No</td><td>≥ 0, lower</td><td>Spread within vs distance between centers</td><td>Same round-cluster bias</td></tr><tr><td><strong>Calinski–Harabasz</strong></td><td>No</td><td>≥ 0, higher</td><td>Between-group vs within-group spread</td><td>Same round-cluster bias</td></tr><tr><td><strong>Inertia (elbow)</strong></td><td>No</td><td>≥ 0, lower</td><td>k-means' own objective</td><td>Always falls as k grows; look for the bend</td></tr><tr><td><strong>BIC</strong></td><td>No</td><td>lower</td><td>GMM fit minus complexity penalty</td><td>Only for probability models</td></tr><tr><td><strong>Adjusted Rand Index <span class='tag'>labels</span></strong></td><td>Yes</td><td>≈0 chance, 1 perfect</td><td>Pairs placed together or apart in both groupings</td><td>Grade only; never fit with labels</td></tr><tr><td><strong>Normalized mutual information <span class='tag'>labels</span></strong></td><td>Yes</td><td>0 to 1</td><td>Shared information between groupings</td><td>Grade only</td></tr></tbody></table></div>
+<p>Use label-free scores to compare settings of <em>one</em> method. Use labels, when you have them, only to grade.</p>
+
+<h2>Pipelines that work</h2>
+<ol>
+<li><strong>Numeric table, groups expected to be blob-like:</strong> scale → PCA (keep about 90% of variance) → k-means or GMM. Pick k with the elbow and silhouette, or BIC.</li>
+<li><strong>Many columns, unknown number of groups, outliers:</strong> scale → UMAP (<code>n_components</code> 5–10, <code>min_dist=0</code>, <code>n_neighbors≈30</code>) → HDBSCAN. Make a separate 2-D UMAP for the picture.</li>
+<li><strong>Species counts per site:</strong> Bray–Curtis distance → non-metric MDS for the picture, average linkage for the groups.</li>
+<li><strong>Text:</strong> TF-IDF → truncated SVD (LSA) → k-means, or NMF for readable topics. With sentence embeddings: embeddings → UMAP → HDBSCAN (the BERTopic recipe).</li>
+<li><strong>Curved groups, modest size, k known:</strong> spectral clustering with <code>affinity="nearest_neighbors"</code>.</li>
+<li><strong>Audio:</strong> segment → spectrogram → align → UMAP → HDBSCAN → listen to samples from each cluster.</li>
+</ol>
+
+<h2>Quick chooser</h2>
+<ol>
+<li><strong>Do you have a target?</strong> Yes and you want fewer columns for a model: feature selection, LDA or PLS, fit inside the cross-validation pipeline. No: everything else on this page.</li>
+<li><strong>Is the goal a picture?</strong> PCA first; then UMAP or t-SNE for local groups; non-metric MDS when you only have a distance table.</li>
+<li><strong>Is the goal groups?</strong> Must every row get a group? k-means or GMM. Unknown k, outliers, curved or mixed-density groups? HDBSCAN, after UMAP if there are many columns.</li>
+<li><strong>Is ordinary distance the wrong measure?</strong> Choose the right distance first (Bray–Curtis, cosine, correlation), then use a method that accepts a distance table: hierarchical, MDS, HDBSCAN, DBSCAN.</li>
+<li><strong>Always:</strong> scale numeric columns, try two methods, check that clusters survive a change of seed or setting, and look at real members of each cluster.</li>
+</ol>
+
+</main>
+
+</body></html>

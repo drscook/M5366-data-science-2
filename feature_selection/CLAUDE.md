@@ -39,7 +39,7 @@ A hands-on Colab workbook for Dr. Scott Cook's master's course *Data Science 2*:
 - The notebook drops the 5 houses with `Gr_Liv_Area > 4000` (De Cock's recommendation; 3 are partial sales). With them in, TTR's R² collapses (Exercise 2b). Split 80/20 `random_state=0`: 2,340 train, 585 test.
 - Two decoys added in Act 3: `Noise` (normal) and `Agent_ID` (random, 600 possible levels, 588 present in train).
 - Loading: `fetch_openml(data_id=43926)`, with a fallback that downloads the ARFF from `www.openml.org` and parses it with `scipy.io.arff`. On Scott's computer `api.openml.org` fails with a certificate hostname mismatch, so local runs always use the fallback. **Colab's `fetch_openml` path is untested.**
-- Prototype scripts and the earlier dataset search (Employee Salaries, house sales, etc.) were scratch-only. Findings worth keeping: a *clearly important* high-cardinality nominal always has small κ, so with Ridge one-hot wins and grouping or target encoding lose (cars `Model` κ 0.27, salaries job title κ 0.10, Ames `Neighborhood` κ ≈ 2). High-cardinality nominals hurt mainly with tree models (salaries, 385 titles: HGB one-hot 0.160 log RMSE in 36 s vs target encoding 0.117 in 2 s; Ridge one-hot 0.132), with ID-like columns, and with interactions. Employee Salaries (OpenML 42125, CC0) is the candidate dataset if a separate nominal-variables lecture is ever written.
+- Prototype scripts and the earlier dataset search (Employee Salaries, house sales, etc.) were scratch-only. Findings worth keeping: a *clearly important* high-cardinality nominal always has small κ, so with Ridge one-hot wins and grouping or target encoding lose (cars `Model` κ 0.27, salaries job title κ 0.10, Ames `Neighborhood` κ ≈ 2). High-cardinality nominals hurt mainly with tree models (salaries, 385 titles: HGB one-hot 0.160 log RMSE in 36 s vs target encoding 0.117 in 2 s; Ridge one-hot 0.132), with ID-like columns, and with interactions. Employee Salaries is the dataset for the separate nominal-variables lecture, **Leveling Up**, now being developed in the sibling folder `../nominal_features/` (its own Claude Code project and `CLAUDE.md`).
 
 ## Structure (63 cells)
 
@@ -58,10 +58,15 @@ A hands-on Colab workbook for Dr. Scott Cook's master's course *Data Science 2*:
 - `requirements.txt` pins the analysis libraries to **Colab's runtime** (scikit-learn 1.6.1, pandas 2.2.3, numpy 2.4.6, matplotlib 3.10.0, scipy 1.16.3, from `googlecolab/backend-info` pip-freeze.txt). Re-check `sklearn.__version__` in Colab each term and re-pin if it moved. Avoid APIs newer than the pinned version.
 - After an edit, run the test and spot-check that the narrative still matches the printed numbers. Several markdown cells describe specific results qualitatively (which method wins, decoy ranks, overlap of selections).
 
+## Decisions since the rebuild (2026-12-07)
+
+- **High-cardinality nominal variables get their own lecture, "Leveling Up"** (`../nominal_features/`). This workbook keeps Act 4 as a short preview. Three cells now point forward to it: header objective 4, the Act 4 intro, and the decision-guide row for hundreds of levels. Don't expand Act 4 here; new nominal material goes in the other lecture.
+- Scott's hand edits so far: `display(ames.head())` added to the load cell (cell 3). He ran it in Colab on 2026-12-02 through cell 34 (forward selection) with no errors.
+
 ## Open items
 
-1. **Scott's review of the Ames rebuild** (2026-11-30). Nothing in it has been hand-edited yet; the header byline date is the build date.
-2. **Verify in Colab (Run all)**, especially that `fetch_openml(data_id=43926)` works there, and the runtime (forward selection is the slow cell).
+1. **Scott's review of the Ames rebuild** (2026-11-30), in progress. The header byline date is still the build date.
+2. **Verify in Colab (Run all)**: the 2026-12-02 run got through cell 34 with no errors, so the data load works in Colab (which of the two load paths ran isn't recorded). The rest (Acts 3.3–5) and the total runtime are still unverified there.
 3. The "~80 min" estimate is untested.
 4. The κ estimate is noisy with few rows per level and heavy-tailed residuals (Ames residual kurtosis ≈ 10): a random 600-level decoy can come out at κ ≈ 6 instead of ∞, which is why `Agent_ID` is not in the Act 4 κ table.
 
