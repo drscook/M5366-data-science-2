@@ -20,35 +20,38 @@ A hands-on Colab workbook for Dr. Scott Cook's master's course *Data Science 2*.
 
 - **`nominal_features_workbook.ipynb` is the master copy.** Scott edits it by hand in VS Code and Colab, and Claude edits the same file. Make targeted cell edits and **preserve his hand edits**. Never regenerate it from a script: the one-time builder that made the starting point was deliberately not kept.
 - Before changing a cell, re-read it, because Scott may have edited it since.
-- Use git for history (`git init` in this folder, then `nbstripout --install`). No `_v2` copies.
+- Use git for history (this repo). No `_v2` copies.
 
-## Current state (Dec 7 starting point, 26 cells, about 55 s to run)
+## Current state (Dec 7, second session: 45 cells, about 40 s to run headlessly)
 
-Sections 0–4 run end to end on Colab's pinned versions (scikit-learn 1.6.1) and their numbers are real. Section 5 is a 🚧 list of planned material. Key results (5-fold CV RMSE on log salary, training split of 7,382 rows):
+All sections run end to end on Colab's pinned versions and their numbers are real. Key results (5-fold CV RMSE on log salary, training split of 7,382 rows). TargetEncoder rows wobble in the third decimal between runs (its internal shuffle is unseeded).
 
 | Result | Numbers |
 |---|---|
 | Job title halves the error (Act 1) | no title 0.263 → one-hot title 0.128 → + division 0.125 |
-| κ (Act 2) | title 0.11 (trust in a 1-row level 0.90), division 0.68, department 1.69 |
-| Naive grouping loses (Act 3.1) | top-20 titles 0.221, top-100 0.166, top-200 0.143, all 412 0.128 |
-| Hierarchy wins (Act 3.2) | title 0.1281, family only 0.1389, rare → family 0.1279, **title + family 0.1240**. At 1,000 rows: 0.1574 vs **0.1490** |
-| Trees need different encodings (Act 4) | HGB one-hot 0.174 (41 s), ordinal codes 0.143, native grouped to 250 0.141, **target encoding 0.117** (1 s), Ridge one-hot reference 0.125 |
+| κ (Act 2) | title 0.11 (trust in a 1-row level 0.90), family 0.11, division 0.68, department 1.69 |
+| Naive grouping loses (3.1) | top-20 titles 0.221, top-100 0.166, top-200 0.143, all 412 0.128 |
+| Hierarchy wins (3.2) | title 0.1281, family only 0.1389, rare → family 0.1280, **title + family 0.1240**. At 1,000 rows: 0.1574 vs **0.1490** |
+| Words win bigger (3.3) | 310 words; words only 0.1231, **title + words 0.1088**, + family 0.1089 |
+| Trees need different encodings (4.1) | HGB one-hot 0.174 (20 s), ordinal 0.143, native grouped to 250 0.141, **target encoding ≈0.117**, Ridge one-hot 0.125 |
+| `smooth` is κ (4.2) | auto ≈0.116, 0.1 → 0.118, 3 → 0.128, 10 → 0.140, 100 → 0.159 |
+| Unseen titles (Act 5, test set) | 37 test rows (2%), 22% with a seen family. Unseen-title RMSE: title 0.486, + family 0.470, **+ words 0.229**, HGB TE 0.486; seen ≈0.09–0.10 |
+| Interactions (Act 6), base title + division 0.1252 | title × division (2,444 combos, κ ≈ 2.8, 74% of combos below κ): one-hot 0.1258 (hurts), rare combos lumped 0.1248. Title × years band (κ ≈ 0.6, none below κ): 0.1179 / 0.1174 |
+| Exercise answers | Ex 3 word pairs 0.1085; Ex 4 Ridge + TE 0.146 (worse); Ex 6 dept × years band κ ≈ 2.9, 21% below κ, 0.1181 |
 
-"Title family" means the title with its grade suffix stripped (`I`–`VI`, digits, `Senior`, `Trainee`, `Sr`, `Jr`, applied twice). That gives 412 titles → 316 families. Smart grouping here means **adding a parent level next to the child level** (hierarchical partial pooling), not replacing the child.
+Structure: 0 setup and data · Act 1 baseline · Act 2 κ (✋ Ex 2) · Act 3 grouping: 3.1 naive, 3.2 hierarchy (`RareToFamily` transformer inside the pipeline), 3.3 bag of words (`CountVectorizer(binary=True)`) (✋ Ex 3) · Act 4 trees: 4.1 five encodings, 4.2 `smooth` = κ (✋ Ex 4) · Act 5 unseen levels, first use of the test set (✋ Ex 5) · Act 6 interactions (✋ Ex 6) · decision guide · 🔒 solutions (Ex 2–6).
+
+"Title family" means the title with its grade suffix stripped (`I`–`VI`, digits, `Senior`, `Trainee`, `Sr`, `Jr`, applied twice): 412 titles → 316 families. Smart grouping means **adding coarser levels next to the child level** (family, words), not replacing it. Naive grouping wins only for a noisy interaction whose levels are mostly smaller than κ.
+
+Teaching notes from the results: the word coefficient for *judge* is negative because the only title with it is `Secretary to Appellate Judge`, and *of* is positive (Director Office of ...): used in 3.3 as a 🧠 point. skrub encoders are a pointer only (no install).
 
 ## Next steps (Scott to prioritize)
 
-1. Review the starter notebook. Do the title, framing, and arc work?
-2. Write the planned sections listed in Section 5 of the notebook:
-   - title × department interaction (large κ, where pooling and grouping should help)
-   - unseen levels at prediction time (about 2% of test titles)
-   - similarity encoders from skrub (needs `pip install skrub` in Colab; maybe a pointer only)
-   - `TargetEncoder`'s `smooth` as κ
-   - exercises, 🔒 solutions, and a decision guide
-3. Wrap the "rare → family" step in a transformer if it stays. It currently picks rare titles from the same rows it cross-validates on. It uses no target, so the leak is tiny, but it isn't clean.
-4. The salary target is right-skewed (0.89) and log over-corrects (−0.58). The notebook says so and uses log anyway, for percentage-style errors. Decide whether to show `TransformedTargetRegressor` or Box-Cox here, or leave it to the previous lecture.
-5. `gender` is deliberately left out of the features, with a one-line note. Decide whether to make fairness a teaching point or keep it out.
-6. Verify in Colab (Run all) and confirm the time estimate (~75 min is a guess).
+1. Review the full draft: title, arc, the new sections (3.3 words, 4.2 smooth, Act 5 unseen, Act 6 interactions), exercises, and the decision guide.
+2. The salary target is right-skewed (0.89) and log over-corrects (−0.58). The notebook says so and uses log anyway. Decide whether to show `TransformedTargetRegressor` or Box-Cox here, or leave it to the previous lecture.
+3. `gender` is deliberately left out of the features, with a one-line note. Decide whether to make fairness a teaching point or keep it out.
+4. Verify in Colab (Run all) and confirm the time estimate (~80 min is a guess).
+5. Data license: confirm before distributing to students (see Data).
 
 ## Audience and teaching style
 
@@ -78,6 +81,7 @@ Sections 0–4 run end to end on Colab's pinned versions (scikit-learn 1.6.1) an
 
 ## Testing
 
+- CI runs this notebook on every push (`.github/workflows/run-notebooks.yml`).
 - `run_notebook.py` executes a **copy** of the notebook top to bottom and reports errors and runtime. It never overwrites the master.
 - `requirements.txt` pins the analysis libraries to Colab's runtime, the same pins as `../feature_selection/requirements.txt`. The local venv `$HOME\.venvs\feature-selection` already has them, so reuse it: `& "$HOME\.venvs\feature-selection\Scripts\python.exe" run_notebook.py`.
 - After an edit, run the test and spot-check that the narrative still matches the printed numbers. Several markdown cells describe specific results.
@@ -85,4 +89,4 @@ Sections 0–4 run end to end on Colab's pinned versions (scikit-learn 1.6.1) an
 
 ## Location
 
-`My Drive/_M5366_202608/nominal_features/` in Scott's personal Google Drive (scook4242@gmail.com), synced with Drive for Desktop. Colab under that account opens the same file. To use it from the Tarleton account (scook@tarleton.edu), share the folder as **editor** or copy the finished version over.
+GitHub repo `drscook/M5366-data-science-2`, folder `nominal_features/` (moved from the personal Google Drive on 2026-12-07). See the repo-level `CLAUDE.md` and `README.md` for the delivery workflow.

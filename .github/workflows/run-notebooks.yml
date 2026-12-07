@@ -1,0 +1,29 @@
+# Runs every lecture notebook top to bottom on Colab's pinned library versions.
+# A red check means a notebook would fail on "Runtime -> Run all" in Colab.
+name: run notebooks
+on:
+  push:
+    paths: ["**.ipynb", "**/requirements.txt", "**/run_notebook.py", ".github/workflows/**"]
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lecture: [feature_selection, nominal_features]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r ${{ matrix.lecture }}/requirements.txt
+      - name: Execute notebook
+        working-directory: ${{ matrix.lecture }}
+        run: python run_notebook.py ${{ matrix.lecture }}_workbook.ipynb
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.lecture }}-executed
+          path: ${{ matrix.lecture }}/_executed/

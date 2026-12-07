@@ -72,7 +72,7 @@ A hands-on Colab workbook for Dr. Scott Cook's master's course *Data Science 2*:
 
 ## Location and delivery
 
-- The project folder is `My Drive/_M5366_202608/feature_selection/` in Scott's **personal** Google Drive (scook4242@gmail.com), synced to his personal computer with Drive for Desktop. Colab under that account opens the same file.
-- Scott normally keeps work files in his Tarleton account (scook@tarleton.edu) and doesn't sign in to the personal account on his work computer. To use the notebook from the work computer, share the folder with scook@tarleton.edu as **editor**, or copy the finished version over.
-- No `_v2` copies: use git for history. Keep notebook outputs out of git (`nbstripout --install`, or clear outputs before committing). A `.git` folder inside a Drive-synced folder is fine from one machine. If more than one computer edits it, sync through GitHub instead.
+- GitHub repo `drscook/M5366-data-science-2`, folder `feature_selection/` (moved from the personal Google Drive on 2026-12-07, with this folder's git history preserved). See the repo-level `CLAUDE.md` and `README.md` for the delivery workflow (open in Colab from GitHub under the Tarleton account, save a copy to the work Drive).
+- No `_v2` copies: use git for history. Notebooks are committed without outputs.
+- OpenML is not reachable from Claude's sandbox either, so the GitHub Actions run (`.github/workflows/run-notebooks.yml`) is the end-to-end test for this notebook.
 - `archive/` holds earlier car-data versions: v1–v3 Colab files, the v4 as uploaded, and the retired generator. `experiments/` and `get_data.py` belong to the car-data version (Act 3 grouping experiments).
